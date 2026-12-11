@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "galaxy-brain",
+  "display_name": "Limitless",
+  "version": "1.1.0",
+  "description": "A second brain for Claude, drawn as a 3D galaxy. Claude saves what you tell it as Markdown notes on your computer.",
+  "long_description": "Limitless gives Claude a memory that lives in a folder on your computer as plain Markdown files, one file per topic. Claude searches it before answering questions about you and saves durable facts as you chat. Ask Claude to open your galaxy to see topics as stars and notes orbiting them around a black hole. Everything stays on your computer. The viewer only listens on 127.0.0.1 and needs a secret link that Claude opens for you.",
+  "author": { "name": "Limit Dev AI" },
+  "license": "MIT",
+  "homepage": "https://github.com/LimitDev-AI/Limitless",
+  "repository": { "type": "git", "url": "https://github.com/LimitDev-AI/Limitless.git" },
+  "support": "https://github.com/LimitDev-AI/Limitless/issues",
+  "documentation": "https://github.com/LimitDev-AI/Limitless#readme",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": { "GALAXY_DIR": "${user_config.data_dir}" }
+    }
+  },
+  "tools": [
+    { "name": "open_galaxy", "description": "Open the 3D galaxy in your browser (say Open Limitless, Open Vault or Open Memory)" },
+    { "name": "search_memory", "description": "Search topics and notes" },
+    { "name": "list_topics", "description": "List topics" },
+    { "name": "read_topic", "description": "Read one topic" },
+    { "name": "create_topic", "description": "Create a topic (a new star)" },
+    { "name": "add_note", "description": "Save a note on a topic" },
+    { "name": "update_note", "description": "Change a saved note when a fact changes" },
+    { "name": "delete_note", "description": "Delete one note" },
+    { "name": "update_topic", "description": "Change a topic summary" },
+    { "name": "delete_topic", "description": "Delete a topic (moved to a _deleted folder)" },
+    { "name": "set_session_summary", "description": "Set the last-session line on the home screen" }
+  ],
+  "user_config": {
+    "data_dir": {
+      "type": "directory",
+      "title": "Memory folder",
+      "description": "Where your notes are stored as Markdown files. An Obsidian vault folder works too.",
+      "required": true,
+      "default": "${HOME}/Limitless"
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32"], "runtimes": { "node": ">=18.0.0" } }
+}
